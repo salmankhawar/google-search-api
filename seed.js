@@ -1,4 +1,4 @@
-// Starter results so the live demo returns matches. Loaded only when the collection is empty.
+// Starter results so the live demo returns matches. Any that are missing are added on start-up.
 module.exports = [
   { title: 'React – A JavaScript library for building user interfaces', url: 'https://react.dev', description: 'Build user interfaces out of components. Learn React with the official docs, tutorials and API reference.', links: [{ title: 'Learn React', url: 'https://react.dev/learn' }, { title: 'API Reference', url: 'https://react.dev/reference/react' }] },
   { title: 'Express – Node.js web application framework', url: 'https://expressjs.com', description: 'Fast, unopinionated, minimalist web framework for Node.js. Routing, middleware and HTTP utilities.', links: [{ title: 'Getting started', url: 'https://expressjs.com/en/starter/installing.html' }, { title: 'Routing guide', url: 'https://expressjs.com/en/guide/routing.html' }] },

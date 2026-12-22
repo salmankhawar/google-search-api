@@ -15,14 +15,20 @@ function prepare() {
   if (!ready) {
     ready = (async () => {
       await client.connect()
-      if ((await Results.countDocuments()) === 0) {
-        await Results.insertMany(require('./seed'))
+      // Add any starter results that are missing (matched by URL)
+      for (const doc of require('./seed')) {
+        await Results.updateOne({ url: doc.url }, { $setOnInsert: doc }, { upsert: true })
       }
-      try {
-        await Results.createIndex({ title: 'text', description: 'text', url: 'text' })
-      } catch (err) {
-        // A text index already exists on this collection; keep using it
+      // A collection can only have one text index, so replace any older one
+      for (const index of await Results.indexes()) {
+        if (index.key && index.key._fts && index.name !== 'search_text') {
+          await Results.dropIndex(index.name)
+        }
       }
+      await Results.createIndex(
+        { title: 'text', description: 'text', url: 'text' },
+        { name: 'search_text' }
+      )
     })().catch((err) => {
       ready = null
       throw err
